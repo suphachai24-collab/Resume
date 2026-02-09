@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - Kronsakul Hansud</title>
+    <!-- นำเข้าฟอนต์ภาษาไทยที่ดูเป็นทางการ (Sarabun) -->
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- ใช้ FontAwesome สำหรับไอคอน -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #2c3e50; /* สีน้ำเงินเข้ม ดูสุภาพและเป็นทางการ */
+            --secondary-color: #1abc9c; /* สีเขียวมิ้นท์ เพิ่มความสดใสและทันสมัย */
+            --text-color: #333;
+            --light-gray: #f4f4f4;
+            --white: #ffffff;
+            --ai-bg: #ffffff;
+            --ai-border: #e0e0e0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #555;
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* จำลองขนาดกระดาษ A4 */
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            background: var(--white);
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+            display: grid;
+            grid-template-columns: 32% 68%; /* ปรับสัดส่วนคอลัมน์เล็กน้อย */
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ส่วนด้านซ้าย (Left Sidebar) */
+        .sidebar {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .profile-img-container {
+            width: 170px;
+            height: 170px;
+            background-color: #eee;
+            border-radius: 50%;
+            border: 5px solid var(--secondary-color);
+            margin-bottom: 25px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top; 
+        }
+
+        .section-title-sidebar {
+            font-size: 18px;
+            font-weight: 700;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            width: 100%;
+            margin-top: 20px;
+            text-transform: uppercase;
+        }
+
+        .contact-info, .skills-list, .education-list, .attributes-list {
+            width: 100%;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .contact-item i {
+            width: 25px;
+            color: var(--secondary-color);
+            margin-right: 10px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: baseline;
+        }
+
+        .sidebar li::before {
+            content: "•";
+            color: var(--secondary-color);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        /* ส่วนด้านขวา (Main Content) */
+        .main-content {
+            padding: 40px;
+            background-color: var(--white);
+        }
+
+        .header-name {
+            margin-bottom: 30px;
+        }
+
+        .header-name h1 {
+            font-size: 32px;
+            color: var(--primary-color);
+            line-height: 1.2;
+            margin-bottom: 5px;
+        }
+
+        .header-name h2 {
+            font-size: 18px;
+            color: var(--secondary-color);
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .section-title-main {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-color);
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            margin-top: 25px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title-main i {
+            margin-right: 10px;
+            color: var(--primary-color);
+            background: #eef2f3;
+            padding: 8px;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .experience-item {
+            margin-bottom: 25px;
+            position: relative;
+            padding-left: 20px;
+            border-left: 2px solid #eee;
+        }
+
+        .experience-item::before {
+            content: "";
+            position: absolute;
+            left: -6px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+        }
+
+        .job-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .company-name {
+            font-size: 15px;
+            color: #666;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .date-range {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .job-description {
+            font-size: 14px;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        .job-description li {
+            margin-bottom: 5px;
+            list-style-position: inside;
+        }
+
+        /* ปุ่ม Print */
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Sarabun', sans-serif;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .print-btn:hover {
+            background-color: #16a085;
+            transform: translateY(-2px);
+        }
+
+        /* --- AI Widget Styles --- */
+        .ai-fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1001;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+        
+        .ai-fab:hover {
+            transform: scale(1.1);
+        }
+
+        .ai-panel {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            height: 500px;
+            background-color: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 1000;
+            border: 1px solid #ddd;
+            font-family: 'Sarabun', sans-serif;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .ai-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 15px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ai-header h3 {
+            font-size: 16px;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .close-ai {
+            cursor: pointer;
+            font-size: 18px;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+        .close-ai:hover { opacity: 1; }
+
+        .ai-content {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background-color: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .chat-message {
+            padding: 10px 15px;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+            max-width: 85%;
+            word-wrap: break-word;
+        }
+
+        .chat-message.bot {
+            background-color: white;
+            border: 1px solid #eee;
+            align-self: flex-start;
+            color: #333;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .chat-message.user {
+            background-color: #667eea;
+            color: white;
+            align-self: flex-end;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .ai-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .ai-option-btn {
+            background: white;
+            border: 1px solid #d1d9e6;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: left;
+            cursor: pointer;
+            font-size: 13px;
+            color: #4a5568;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ai-option-btn:hover {
+            background-color: #f0f4f8;
+            border-color: #cbd5e0;
+            transform: translateX(2px);
+        }
+
+        .ai-input-area {
+            padding: 15px;
+            background-color: white;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+        }
+
+        .ai-input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .ai-input:focus {
+            border-color: #667eea;
+        }
+
+        .ai-send-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .ai-send-btn:hover {
+            background: #764ba2;
+        }
+
+        .loading-dots:after {
+            content: '.';
+            animation: dots 1.5s steps(5, end) infinite;
+        }
+        @keyframes dots {
+            0%, 20% { color: rgba(0,0,0,0); text-shadow: .25em 0 0 rgba(0,0,0,0), .5em 0 0 rgba(0,0,0,0); }
+            40% { color: #333; text-shadow: .25em 0 0 rgba(0,0,0,0), .5em 0 0 rgba(0,0,0,0); }
+            60% { text-shadow: .25em 0 0 #333, .5em 0 0 rgba(0,0,0,0); }
+            80%, 100% { text-shadow: .25em 0 0 #333, .5em 0 0 #333; }
+        }
+
+        /* สำหรับการพิมพ์ (Print Media Query) */
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+            }
+            .page {
+                box-shadow: none;
+                width: 100%;
+                height: auto;
+                margin: 0;
+            }
+            .print-btn, .ai-fab, .ai-panel {
+                display: none !important;
+            }
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="print-btn" onclick="window.print()">
+        <i class="fas fa-print"></i> พิมพ์ / บันทึกเป็น PDF
+    </button>
+
+    <!-- AI Widget Button -->
+    <div class="ai-fab" id="aiFab" onclick="toggleAiPanel()">
+        <i class="fas fa-sparkles"></i>
+    </div>
+
+    <!-- AI Panel -->
+    <div class="ai-panel" id="aiPanel">
+        <div class="ai-header">
+            <h3><i class="fas fa-robot"></i> Smart Recruiter Assistant</h3>
+            <div class="close-ai" onclick="toggleAiPanel()"><i class="fas fa-times"></i></div>
+        </div>
+        <div class="ai-content" id="aiContent">
+            <div class="chat-message bot">
+                สวัสดีค่ะ! ฉันคือผู้ช่วย AI ของคุณกรสกุล <br>มีอะไรให้ฉันช่วยเกี่ยวกับประวัติงานของเธอไหมคะ?
+            </div>
+            <div class="ai-options" id="aiOptions">
+                <button class="ai-option-btn" onclick="askPreset('ช่วยสรุปจุดเด่นของคุณกรสกุลให้หน่อย')">
+                    <i class="fas fa-star" style="color: #f1c40f;"></i> สรุปจุดเด่นผู้สมัคร
+                </button>
+                <button class="ai-option-btn" onclick="askPreset('สร้างคำถามสัมภาษณ์ 5 ข้อสำหรับตำแหน่งงานขาย')">
+                    <i class="fas fa-question-circle" style="color: #e74c3c;"></i> ✨ สร้างคำถามสัมภาษณ์
+                </button>
+                <button class="ai-option-btn" onclick="askPreset('มีประสบการณ์งานขายอะไรบ้าง?')">
+                    <i class="fas fa-briefcase" style="color: #3498db;"></i> ประสบการณ์งานขาย
+                </button>
+            </div>
+        </div>
+        <div class="ai-input-area">
+            <input type="text" id="userInput" class="ai-input" placeholder="ถามเกี่ยวกับประวัตินี้..." onkeypress="handleKeyPress(event)">
+            <button class="ai-send-btn" onclick="sendMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="page" id="resumeContent">
+        <!-- Sidebar (Left) -->
+        <aside class="sidebar">
+            <div class="profile-img-container">
+                <!-- รูปภาพที่อัปโหลดมา -->
+                <img src="https://lh3.googleusercontent.com/d/1Bf8CjS_4W7X_nK7H_nB-7F_V_D_V_D_V" alt="นางสาวกรสกุล หาญสุด" class="profile-img" onerror="this.src='https://via.placeholder.com/170x170?text=Profile+Image'">
+            </div>
+
+            <div class="section-title-sidebar">ข้อมูลติดต่อ</div>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>06-2156-6449</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>Kron.sakun@hotmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>หาดใหญ่, สงขลา</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-birthday-cake"></i>
+                    <span>อายุ 33 ปี (เกิด 1 มี.ค. 35)</span>
+                </div>
+            </div>
+
+            <div class="section-title-sidebar">ทักษะความสามารถ</div>
+            <ul class="skills-list">
+                <li>การขายและการเจรจาต่อรอง (Direct Sales)</li>
+                <li>การนำเสนอสินค้า (Product Presentation)</li>
+                <li>การบริการลูกค้า (Service Mind)</li>
+                <li>Microsoft Office (Word, Excel)</li>
+                <li>ระบบงานขายและการจัดการเอกสาร</li>
+            </ul>
+
+            <div class="section-title-sidebar">คุณสมบัติส่วนตัว</div>
+            <ul class="attributes-list">
+                <li>มีความรับผิดชอบสูง</li>
+                <li>ตรงต่อเวลาและมีวินัย</li>
+                <li>รักงานบริการ ยิ้มแย้มแจ่มใส</li>
+                <li>ทำงานภายใต้ความกดดันได้</li>
+                <li>มีทักษะการสื่อสารดีเยี่ยม</li>
+            </ul>
+
+             <div class="section-title-sidebar">การศึกษา</div>
+            <div class="education-list">
+                <div style="margin-bottom: 10px;">
+                    <strong style="display:block; color:white;">ปริญญาตรี บริหารธุรกิจ</strong>
+                    <span style="font-size: 13px; color: #ddd;">มหาวิทยาลัยหาดใหญ่</span><br>
+                    <span style="font-size: 12px; color: #bbb;">สำเร็จการศึกษา พ.ศ. 2559</span><br>
+                    <span style="font-size: 12px; color: var(--secondary-color);">GPA: 2.55</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content (Right) -->
+        <main class="main-content">
+            <div class="header-name">
+                <h1>นางสาวกรสกุล หาญสุด</h1>
+                <h2>Sales Professional</h2>
+            </div>
+
+            <p style="color: #555; line-height: 1.6; text-indent: 20px; text-align: justify;">
+                ผู้มีประสบการณ์กว่า 7 ปี ในด้านการขายและการบริการลูกค้าจากสถาบันการเงินชั้นนำ มีความเชี่ยวชาญในการเจรจาต่อรอง การนำเสนอผลิตภัณฑ์ และการสร้างความสัมพันธ์ที่ดีกับลูกค้า มีบุคลิกภาพดี มนุษยสัมพันธ์ยอดเยี่ยม พร้อมนำทักษะการเชียร์ขายและความละเอียดรอบคอบมาใช้ในการสร้างยอดให้เติบโตตามเป้าหมาย
+            </p>
+
+            <div class="section-title-main">
+                <i class="fas fa-briefcase"></i> ประสบการณ์การทำงาน
+            </div>
+
+            <div class="experience-item">
+                <div class="job-title">เจ้าหน้าที่ฝ่ายขาย (Sales Representative)</div>
+                <div class="company-name">บริษัท บัตรกรุงไทย จำกัด (มหาชน) (KTC)</div>
+                <div class="date-range">1 ตุลาคม 2567 – ปัจจุบัน</div>
+                <ul class="job-description">
+                    <li>นำเสนอและแนะนำผลิตภัณฑ์บัตรเครดิตและสินเชื่อบุคคลแก่ลูกค้ากลุ่มเป้าหมาย</li>
+                    <li>ให้คำปรึกษาและวิเคราะห์ความต้องการของลูกค้าเพื่อเสนอผลิตภัณฑ์ที่เหมาะสม</li>
+                    <li>รักษามาตรฐานการบริการและสร้างความประทับใจให้แก่ลูกค้า</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-title">เจ้าหน้าที่ฝ่ายขาย (Direct Sales)</div>
+                <div class="company-name">ธนาคารยูโอบี (UOB)</div>
+                <div class="date-range">1 พฤศจิกายน 2565 – 30 กันยายน 2567</div>
+                <ul class="job-description">
+                    <li>ออกบูธและลงพื้นที่เพื่อประชาสัมพันธ์ผลิตภัณฑ์บัตรเครดิตตามหน่วยงานต่างๆ</li>
+                    <li>บริหารจัดการเอกสารการสมัครและติดตามผลการอนุมัติให้ลูกค้าอย่างรวดเร็ว</li>
+                    <li>แก้ไขปัญหาเฉพาะหน้าและตอบข้อซักถามของลูกค้าด้วยความเป็นมืออาชีพ</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-title">เจ้าหน้าที่ฝ่ายขาย (Direct Sales)</div>
+                <div class="company-name">ธนาคารซิตี้แบงก์ (CITI)</div>
+                <div class="date-range">1 กุมภาพันธ์ 2560 – 31 ตุลาคม 2565</div>
+                <ul class="job-description">
+                    <li>มีประสบการณ์ยาวนานกว่า 5 ปี ในการบริหารยอดขายและเจรจาต่อรอง</li>
+                    <li>สร้างฐานลูกค้าใหม่ผ่านการออกตลาดตามหน่วยงานราชการและเอกชน</li>
+                    <li>ทำงานเป็นทีมและสนับสนุนเพื่อนร่วมงานเพื่อให้บรรลุเป้าหมายองค์กร</li>
+                </ul>
+            </div>
+
+            <div class="section-title-main">
+                <i class="fas fa-star"></i> จุดแข็งในการทำงาน
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                <span style="background: #f0f0f0; padding: 5px 15px; border-radius: 20px; font-size: 14px; color: #555;">เชียร์ขายเก่ง</span>
+                <span style="background: #f0f0f0; padding: 5px 15px; border-radius: 20px; font-size: 14px; color: #555;">มนุษยสัมพันธ์ดี</span>
+                <span style="background: #f0f0f0; padding: 5px 15px; border-radius: 20px; font-size: 14px; color: #555;">แก้ปัญหาเฉพาะหน้าได้ดี</span>
+                <span style="background: #f0f0f0; padding: 5px 15px; border-radius: 20px; font-size: 14px; color: #555;">มีความอดทนสูง</span>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Gemini API Integration Script -->
+    <script>
+        const apiKey = ""; // API Key injected by environment
+
+        function toggleAiPanel() {
+            const panel = document.getElementById('aiPanel');
+            const fab = document.getElementById('aiFab');
+            if (panel.style.display === 'flex') {
+                panel.style.display = 'none';
+                fab.style.display = 'flex';
+            } else {
+                panel.style.display = 'flex';
+                fab.style.display = 'none'; // Hide FAB when panel is open
+            }
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function askPreset(question) {
+            document.getElementById('userInput').value = question;
+            sendMessage();
+        }
+
+        async function sendMessage() {
+            const inputField = document.getElementById('userInput');
+            const contentDiv = document.getElementById('aiContent');
+            const userText = inputField.value.trim();
+
+            if (!userText) return;
+
+            // Add user message
+            appendMessage(userText, 'user');
+            inputField.value = '';
+            
+            // Hide options temporarily
+            const options = document.getElementById('aiOptions');
+            if(options) options.style.display = 'none';
+
+            // Show loading
+            const loadingId = 'loading-' + Date.now();
+            const loadingDiv = document.createElement('div');
+            loadingDiv.className = 'chat-message bot loading-dots';
+            loadingDiv.id = loadingId;
+            loadingDiv.textContent = 'กำลังคิด';
+            contentDiv.appendChild(loadingDiv);
+            contentDiv.scrollTop = contentDiv.scrollHeight;
+
+            try {
+                const responseText = await callGeminiAPI(userText);
+                
+                // Remove loading
+                const loadingElement = document.getElementById(loadingId);
+                if (loadingElement) loadingElement.remove();
+
+                // Add bot response
+                appendMessage(responseText, 'bot');
+
+            } catch (error) {
+                console.error("Error:", error);
+                const loadingElement = document.getElementById(loadingId);
+                if (loadingElement) loadingElement.remove();
+                appendMessage("ขออภัย เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองใหม่อีกครั้ง", 'bot');
+            }
+        }
+
+        function appendMessage(text, sender) {
+            const contentDiv = document.getElementById('aiContent');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `chat-message ${sender}`;
+            
+            // Allow basic bold formatting
+            let formattedText = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            // Allow basic list formatting
+            formattedText = formattedText.replace(/^\* (.*$)/gm, '• $1<br>');
+            
+            msgDiv.innerHTML = formattedText;
+            contentDiv.appendChild(msgDiv);
+            contentDiv.scrollTop = contentDiv.scrollHeight;
+        }
+
+        async function callGeminiAPI(userPrompt) {
+            // Extract Resume Text
+            const resumeContent = document.getElementById('resumeContent').innerText;
+            
+            const systemPrompt = `
+                You are a professional AI Assistant representing Kronsakul Hansud based on her resume.
+                
+                **Your Role:**
+                - Act as an intelligent agent for recruiters viewing this resume.
+                - Answer questions strictly based on the provided resume content.
+                - If the answer isn't in the resume, say you don't have that information but emphasize her adaptable skills.
+                - Tone: Polite, professional, enthusiastic, and concise (Thai Language).
+                - Language: Respond in Thai (unless asked in English).
+
+                **Resume Content:**
+                ${resumeContent}
+
+                **Task:**
+                Answer the following question/request from the recruiter:
+                "${userPrompt}"
+            `;
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            const payload = {
+                contents: [{
+                    parts: [{ text: systemPrompt }]
+                }]
+            };
+
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) {
+                throw new Error(`API call failed: ${response.statusText}`);
+            }
+
+            const data = await response.json();
+            return data.candidates[0].content.parts[0].text;
+        }
+    </script>
+
+</body>
+</html>
